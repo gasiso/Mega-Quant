@@ -1,0 +1,53 @@
+# === Dados Locais e Jogos Gerados (Mantém o repositório sempre "zerado") ===
+/data/
+/exports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# === Logs ===
+logs/
+*.log
+npm-debug.log*
+
+# === Dependências & Ambiente Python ===
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+packages/
+
+# === Build / Output ===
+build/
+dist/
+dist-electron/
+release/
+bin/
+obj/
+publish/
+Output/
+
+# === Sistema Operacional ===
+.DS_Store
+Thumbs.db
+
+# === Variáveis de Ambiente e Segredos ===
+.env
+.env.*
+
+# === IDEs, Editores e Temporários ===
+.idea/
+.vscode/
+*.suo
+*.user
+*.sw?
+*.tmp

@@ -10,158 +10,158 @@
 </div>
 
 <p align="center">
-  <a href="README.en.md">🇺🇸 English</a> | <b>🇧🇷 Português</b>
+  <b>🇺🇸 English</b> | <a href="README.pt-BR.md">🇧🇷 Português</a>
 </p>
 
 ---
 
-> **Sistema quantitativo em Python para auditoria formal de aleatoriedade, modelagem econométrica empírica de crowding (calibrada nos dados oficiais da Caixa) e otimização combinatória de carteiras da Mega-Sena — sem pseudociência.**
+> **Quantitative Python system for formal randomness auditing, empirical Brazilian parimutuel crowding econometrics (calibrated directly on official Caixa data), and combinatorial portfolio optimization for Brazil's Mega-Sena lottery — with zero pseudoscience.**
 
 ---
 
-## 📸 Capturas de Tela
+## 📸 Screenshots
 
-### Otimização de Carteira Anti-Rateio (Mega da Virada)
+### Anti-Crowding Portfolio Optimization (Mega da Virada)
 <p align="center">
-  <img src="assets/portfolio-virada.png" alt="Carteira Mega da Virada Anti-Rateio" width="900"/>
+  <img src="assets/portfolio-virada.png" alt="Mega da Virada Anti-Crowding Portfolio" width="900"/>
 </p>
 
-### Auditoria Formal de Aleatoriedade & Modelo Econométrico Brasileiro
+### Formal Randomness Audit & Brazilian Econometric Crowding Model
 <p align="center">
-  <img src="assets/statistical-audit.png" alt="Auditoria Estatística e Modelo Econométrico Brasileiro" width="900"/>
+  <img src="assets/statistical-audit.png" alt="Statistical Audit and Empirical Brazilian Crowding Model" width="900"/>
 </p>
 
-### Fechamento Combinatório (Covering Design & Limite de Schönheim)
+### Combinatorial Covering Design (Schönheim Lower Bound)
 <p align="center">
-  <img src="assets/covering-wheel.png" alt="Fechamento Combinatório com Limite de Schönheim" width="900"/>
+  <img src="assets/covering-wheel.png" alt="Combinatorial Covering Wheel with Schönheim Bound" width="900"/>
 </p>
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Features
 
-| Módulo | Descrição | Fundamento Matemático / Técnico |
+| Module | Description | Mathematical / Technical Foundation |
 | :--- | :--- | :--- |
-| **Ingestão Multi-API & Banco Local** | Atualização automática com a API oficial da Caixa, bootstrap histórico completo em ~1,5s, fallback multi-provedor e validação cruzada independente. | SQLite WAL local-first + Caixa Oficial, LoteriasCaixa Bulk, Guidi, LotoQuant e LotoGestão. |
-| **Auditoria de Aleatoriedade** | Bateria formal provando que sorteios passados não preveem dezenas futuras e diferenciando ruído amostral de padrões reais. | $\chi^2$ corrigido p/ extração sem reposição, Cramér's $V$, Entropia de Shannon, Runs Test, Ljung-Box, Geométrica e 1.770 pares com FDR / Bonferroni. |
-| **Modelo Empírico Brasileiro de Crowding** | Mede diretamente na arrecadação e nos ganhadores reais da Caixa (2009–2026+) quais dezenas e padrões do volante $6\times 10$ os brasileiros mais e menos apostam. | Regressão Ridge c/ decaimento exponencial (`OOS 10-fold CV R² = 0,738`), escala Poisson GLM na Sena ($p < 10^{-37}$) e piso conservador de *Surpresinha* ($\theta = 0{,}25$). |
-| **Otimizador de Carteiras (Packing + SA)** | Elimina redundância entre cartelas, equilibra exposição nas 60 dezenas e maximiza o Valor Esperado anti-rateio jogo a jogo. | Interseção exata par-a-par de Quadra (Inclusão-Exclusão de 2ª ordem), busca gulosa adaptativa e Simulated Annealing 1-bola. |
-| **Fechamentos Combinatórios (Bolão)** | Gera fechamentos condicionais sobre universos selecionados (manual ou anti-rateio) com auditoria exata de garantias de Quadra/Quina. | Greedy Maximum Marginal Coverage + refinamento por trocas 1-por-1 auditado contra o Limite Inferior de Schönheim $L(v, k, t)$. |
-| **Simulação Monte Carlo & Conferidor** | Simula dezenas de milhares de sorteios independentes vetorizados, calcula prêmios múltiplos oficiais (6 a 20 dezenas) e confere carteiras salvas. | Vetorização NumPy em lotes, multiplicação oficial Caixa $\binom{h}{r}\binom{m-h}{6-r}$ e exportação em CSV, JSON, TXT e Markdown. |
+| **Multi-API Ingestion & Local DB** | Automatic syncing with Caixa's official API, ~1.5s full historical bootstrap, multi-provider fallback, and independent cross-validation. | Local-first SQLite WAL + Caixa Official, LoteriasCaixa Bulk, Guidi, LotoQuant, and LotoGestão. |
+| **Formal Randomness Audit** | Rigorous hypothesis testing proving past draws cannot predict future numbers while separating random noise from real bias. | Finite-population-corrected $\chi^2$, Cramér's $V$, Shannon Entropy, Runs Test, Ljung-Box, Geometric waiting times, and 1,770 pair tests with FDR / Bonferroni. |
+| **Empirical Brazilian Crowding Model** | Directly estimates Brazilian bettor popularity across all 60 numbers and $6\times 10$ ticket geometry from real official Caixa revenue and winner counts (2009–2026+). | Exponentially weighted Ridge Regression (`OOS 10-fold CV R² = 0.738`), Poisson GLM scaling on Sena winners ($p < 10^{-37}$), and conservative quick-pick (*Surpresinha*) mixture floor ($\theta = 0.25$). |
+| **Portfolio Optimizer (Packing + SA)** | Eliminates cross-ticket overlap, balances exposure across the 60 numbers, and maximizes per-ticket parimutuel Expected Value. | Exact 2nd-order Inclusion-Exclusion pairwise Quadra overlap penalty, adaptive greedy construction, and 1-ball Simulated Annealing refinement. |
+| **Combinatorial Covering Designs** | Builds conditional wheeling portfolios over focused number pools with exact conditional Quadra/Quina guarantee audits. | Greedy Maximum Marginal Coverage + 1-for-1 swap refinement benchmarked against the Schönheim Lower Bound $L(v, k, t)$. |
+| **Monte Carlo & Ticket Checker** | Runs fast vectorized NumPy draw simulations, exact Caixa multiple-bet prize multiplication (6–20 numbers), and checks saved portfolios against official draws. | Batched NumPy matrix multiplication, exact Caixa multipliers $\binom{h}{r}\binom{m-h}{6-r}$, and CSV/JSON/TXT/Markdown exports. |
 
 ---
 
-## 📊 Validação Empírica nos Dados Oficiais da Caixa
+## 📊 Empirical Validation on Official Caixa Data
 
-| Indicador Econométrico (1.993 concursos, 2009–2026) | Resultado |
+| Econometric Metric (1,993 official draws, 2009–2026) | Observed Result |
 | :--- | :--- |
-| **Validação Cruzada Out-of-Sample (10-fold CV na Quadra)** | `R² = 0.7377` \| `Spearman ρ = 0.8589` \| `RMSE = 0.1536` |
-| **Validação Walk-Forward (treino 2009–2022 → teste 2023–2026)** | `R² = 0.7353` \| `Spearman ρ = 0.8648` \| `cal_slope = 1.009` |
-| **Estabilidade Temporal das 60 dezenas (2009–2017 vs 2018–2026)** | `Pearson r = 0.9580` \| `Spearman ρ = 0.9432` |
-| **Validação na Sena (Poisson GLM em 676 ganhadores reais)** | `γ = 1.771` \| `LR χ² = 164.99` \| `p = 9.20e-38` |
-| **Dezenas menos apostadas no Brasil (melhor Anti-Rateio)** | `50, 40, 41, 30, 52, 31, 39, 51, 46, 60` |
-| **Dezenas mais apostadas no Brasil (maior risco de rateio)** | `13, 05, 07, 03, 10, 17, 09, 12, 08, 02` |
+| **Out-of-Sample 10-Fold Cross-Validation (Quadra crowding)** | `R² = 0.7377` \| `Spearman ρ = 0.8589` \| `RMSE = 0.1536` |
+| **Walk-Forward Validation (train 2009–2022 → test 2023–2026)** | `R² = 0.7353` \| `Spearman ρ = 0.8648` \| `cal_slope = 1.009` |
+| **60-Ball Popularity Stability (2009–2017 vs 2018–2026)** | `Pearson r = 0.9580` \| `Spearman ρ = 0.9432` |
+| **Jackpot Validation (Poisson GLM on 676 real Sena winners)** | `γ = 1.771` \| `LR χ² = 164.99` \| `p = 9.20e-38` |
+| **Least-bet numbers in Brazil (best Anti-Crowding)** | `50, 40, 41, 30, 52, 31, 39, 51, 46, 60` |
+| **Most over-bet numbers in Brazil (highest split risk)** | `13, 05, 07, 03, 10, 17, 09, 12, 08, 02` |
 
-> **Rigor Científico:** Sorteios da Mega-Sena são eventos físicos independentes e equiprováveis ($\binom{60}{6} = 50.063.860$). O sistema **não** alega poder preditivo sobre números sorteados; sua vantagem matemática reside exclusivamente na **Teoria dos Jogos (Anti-Rateio parimutuel)** e na **Otimização Combinatória de Carteiras (Diversidade e Cobertura)**.
+> **Scientific Epistemology:** Mega-Sena draws are independent, equiprobable physical events ($\binom{60}{6} = 50{,}063{,}860$). This system makes **zero** claim of predicting drawn numbers; its real mathematical edge comes strictly from **Game Theory (parimutuel anti-crowding)** and **Combinatorial Portfolio Optimization (diversity & overlap control)**.
 
 ---
 
-## 🏗️ Arquitetura & Stack
+## 🏗️ Architecture & Stack
 
-- **Linguagem & Runtime:** Python 3.11+
-- **Computação Científica & Econometria:** `numpy`, `scipy`
-- **Rede & Persistência:** `httpx`, `sqlite3` (WAL mode)
-- **Interface & Testes:** `rich`, `pytest`
+- **Language & Runtime:** Python 3.11+
+- **Scientific & Econometric Stack:** `numpy`, `scipy`
+- **Networking & Storage:** `httpx`, `sqlite3` (WAL mode)
+- **CLI & Testing:** `rich`, `pytest`
 
 ```text
 Mega-Quant/
-├── main.py                              # Entrypoint direto do terminal
-├── pyproject.toml                       # Configuração do pacote e CLI `mega-quant`
-├── LICENSE                              # Licença MIT (2026)
-├── README.md                            # Documentação em Português (PT-BR)
-├── README.en.md                         # Documentação em Inglês (EN-US)
-├── assets/                              # Capturas reais em alta resolução
+├── main.py                              # Direct terminal entrypoint
+├── pyproject.toml                       # Package metadata and `mega-quant` CLI script
+├── LICENSE                              # MIT License (2026)
+├── README.md                            # Portuguese documentation (PT-BR)
+├── README.pt-BR.md                         # English documentation (EN-US)
+├── assets/                              # High-resolution CLI screenshots
 ├── src/mega_quant/
-│   ├── config.py                        # Regras vigentes Caixa (6–20 dezenas, preços e rateios)
-│   ├── models.py                        # Modelos tipados de concursos, carteiras e auditorias
+│   ├── config.py                        # Official Caixa rules (6–20 numbers, pricing & payouts)
+│   ├── models.py                        # Typed domain models for draws, portfolios & audits
 │   ├── data/
-│   │   ├── providers.py                 # Caixa Oficial, LoteriasCaixa Bulk, Guidi, LotoQuant, LotoGestão
-│   │   ├── repository.py                # Repositório SQLite WAL (base histórica + carteiras)
-│   │   └── sync.py                      # Bootstrap automático, sync incremental e validação cruzada
+│   │   ├── providers.py                 # Caixa Official, LoteriasCaixa Bulk, Guidi, LotoQuant, LotoGestão
+│   │   ├── repository.py                # SQLite WAL repository (draw history + saved portfolios)
+│   │   └── sync.py                      # Auto-bootstrap, incremental sync & cross-validation
 │   ├── analytics/
-│   │   ├── descriptive.py               # Estatística descritiva vs distribuições teóricas exatas
-│   │   ├── randomness.py                # Bateria formal de testes de aleatoriedade (FDR/Bonferroni)
-│   │   ├── crowding_model.py            # Modelo econométrico brasileiro (Ridge + Poisson GLM)
-│   │   └── probability.py               # Hipergeométrica, inclusão-exclusão exata e EV Poisson
+│   │   ├── descriptive.py               # Descriptive stats vs exact theoretical distributions
+│   │   ├── randomness.py                # Formal randomness test suite (FDR/Bonferroni)
+│   │   ├── crowding_model.py            # Empirical Brazilian crowding model (Ridge + Poisson GLM)
+│   │   └── probability.py               # Exact hypergeometric, inclusion-exclusion & Poisson EV
 │   ├── engine/
-│   │   ├── scoring.py                   # Avaliação individual com multiplicadores (Quadra/Quina/Sena)
-│   │   ├── optimizer.py                 # Packing + Simulated Annealing 1-bola
-│   │   ├── covering.py                  # Fechamentos combinatórios + limite de Schönheim
-│   │   ├── monte_carlo.py               # Simulação vetorizada em lotes NumPy
-│   │   └── generator.py                 # Orquestrador de estratégias e seleção automática
-│   ├── export/exporter.py               # Exportação CSV, JSON, TXT e relatório Markdown
-│   └── cli/app.py                       # Interface interativa Rich + subcomandos CLI
-└── tests/                               # Suíte automatizada com 20 testes (pytest)
+│   │   ├── scoring.py                   # Per-ticket empirical evaluation (Quadra/Quina/Sena)
+│   │   ├── optimizer.py                 # Packing + 1-ball Simulated Annealing optimizer
+│   │   ├── covering.py                  # Covering designs + Schönheim lower bound audit
+│   │   ├── monte_carlo.py               # Batched vectorized NumPy Monte Carlo simulator
+│   │   └── generator.py                 # Strategy orchestrator & modality auto-selection
+│   ├── export/exporter.py               # CSV, JSON, TXT & Markdown quantitative reports
+│   └── cli/app.py                       # Interactive Rich CLI + scriptable subcommands
+└── tests/                               # 20 automated unit & integration tests (pytest)
 ```
 
 ---
 
-## 🚀 Instalação & Uso
+## 🚀 Installation & Usage
 
-O repositório sobe **100% zerado** (sem banco de dados pré-populado nem jogos pessoais). Na primeira execução, o Mega Quant baixa e sincroniza automaticamente todos os concursos oficiais da Caixa em ~1,5 segundo e cria a base local em `data/mega_quant.db`.
+The repository ships **100% clean** (no pre-populated local database or personal tickets). On first launch, Mega Quant automatically bootstraps the full official Caixa draw history in ~1.5 seconds into `data/mega_quant.db`.
 
-### Setup rápido
+### Quick Setup
 
 ```bash
 git clone https://github.com/gasiso/Mega-Quant.git
 cd Mega-Quant
 
-# Usando uv (recomendado)
+# Using uv (recommended)
 uv venv .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 
-# Ou com pip padrão
+# Or standard pip
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 ```
 
-### Modo Interativo
+### Interactive Mode
 
 ```bash
 .venv/bin/python main.py
-# ou
+# or
 .venv/bin/mega-quant
 ```
 
-### Subcomandos CLI
+### CLI Subcommands
 
 ```bash
-# Sincronizar histórico oficial + validação cruzada multi-fonte
+# Sync official history + independent multi-source cross-validation
 .venv/bin/mega-quant sync --validate
 
-# Auditoria estatística completa + modelo econométrico brasileiro
+# Full statistical randomness audit + Brazilian crowding model
 .venv/bin/mega-quant analyze
 
-# Gerar 10 jogos para Mega da Virada (estratégia automática) e exportar tudo
+# Generate 10 Mega da Virada games (auto strategy) and export all formats
 .venv/bin/mega-quant generate -m mega_da_virada -n 10 -s auto --export all
 
-# Gerar fechamento combinatório de 12 jogos (Bolão)
+# Generate a 12-game combinatorial covering wheel
 .venv/bin/mega-quant generate -m bolao_fechamento -n 12 -s covering_wheel --pool-size 12
 
-# Tabela oficial de preços e probabilidades (6 a 20 dezenas)
+# Official Caixa pricing and exact probability table (6 to 20 numbers)
 .venv/bin/mega-quant table
 
-# Conferir carteira salva contra um concurso oficial
-.venv/bin/mega-quant check <PORTFOLIO_ID> <CONCURSO>
+# Check a saved portfolio against an official draw
+.venv/bin/mega-quant check <PORTFOLIO_ID> <CONTEST_NUMBER>
 
-# Executar testes automatizados
+# Run automated test suite
 .venv/bin/pytest -v
 ```
 
-> **Dica de longevidade:** caso a Caixa reajuste o valor da aposta simples no futuro (atualmente R\$ 6,00), basta definir `MEGA_QUANT_BASE_PRICE=7.00` no ambiente sem alterar código.
+> **Future-proofing:** if Caixa updates the base 6-number ticket price in future years (currently R\$ 6.00), simply set `MEGA_QUANT_BASE_PRICE=7.00` in your environment with zero code edits.
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está licenciado sob a **Licença MIT** — consulte o arquivo [LICENSE](LICENSE) para detalhes.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
